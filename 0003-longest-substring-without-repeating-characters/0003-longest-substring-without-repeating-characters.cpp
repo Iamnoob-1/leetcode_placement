@@ -7,11 +7,11 @@ public:
         int n=s.size();
         int ans=0;
         while(j<n){
-            if (mp.find(s[j])!=mp.end()){
+            while (mp.find(s[j])!=mp.end()){
                 mp.erase(s[i]);
                 i++;
             }
-            else{
+            if (mp.find(s[j])==mp.end()){
                 mp[s[j]]++;
                 ans=max(ans,j-i+1);
                 j++;
