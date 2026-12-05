@@ -11,16 +11,16 @@
  */
 class Solution {
 public:
-    int recursion(TreeNode*root,int &maxi){
+    int recursion(TreeNode*root,int&ans){
         if (!root)return 0;
-        int lh=recursion(root->left,maxi);
-        int rh=recursion(root->right,maxi);
-        maxi=max(maxi,lh+rh);
+        int lh=recursion(root->left,ans);
+        int rh=recursion(root->right,ans);
+        ans=max(ans,lh+rh);
         return max(lh,rh)+1;
     }
     int diameterOfBinaryTree(TreeNode* root) {
-        int maxi=0;
-        recursion(root,maxi);
-        return maxi;
+        int ans=0;
+        recursion(root,ans);
+        return ans;
     }
 };
