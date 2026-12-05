@@ -13,9 +13,9 @@ class Solution {
 public:
     int recursion(TreeNode* root){
         if (!root)return 0;
-        int leftheight=recursion(root->left)+1;
-        int rightheight=recursion(root->right)+1;
-        return max(leftheight,rightheight);
+        int leftheight=recursion(root->left);
+        int rightheight=recursion(root->right);
+        return max(leftheight,rightheight)+1;
     }
     int maxDepth(TreeNode* root) {
         int ans=recursion(root);
