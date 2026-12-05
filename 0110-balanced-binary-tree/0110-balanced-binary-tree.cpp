@@ -19,7 +19,7 @@ public:
         if (rh==-1)return -1;
         if (abs(lh-rh)>1)return -1;
         return max(lh,rh)+1;
-        
+
     }
     bool isBalanced(TreeNode* root) {
         return recursion(root)!=-1;
