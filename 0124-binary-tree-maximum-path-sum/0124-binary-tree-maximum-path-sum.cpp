@@ -13,10 +13,10 @@ class Solution {
 public:
     int recursion(TreeNode* root,int &maxi){
         if (!root)return 0;
-        int leftside=max(0,recursion(root->left,maxi));
-        int rightside=max(0,recursion(root->right,maxi));
-        maxi=max(root->val+leftside+rightside,maxi);
-        return root->val+max(leftside,rightside);
+        int lmax=max(0,recursion(root->left,maxi));
+        int rmax=max(0,recursion(root->right,maxi));
+        maxi=max(maxi,lmax+rmax+root->val);
+        return root->val+max(lmax,rmax);
     }
     int maxPathSum(TreeNode* root) {
         int maxi=INT_MIN;
