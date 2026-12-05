@@ -12,7 +12,7 @@
 class Solution {
 public:
     void recursion(TreeNode*root,vector<int>&ans){
-        if (root==NULL)return ;
+        if (!root)return ;
         recursion(root->left,ans);
         recursion(root->right,ans);
         ans.push_back(root->val);
