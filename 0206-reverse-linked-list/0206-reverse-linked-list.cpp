@@ -13,14 +13,14 @@ public:
     ListNode* reverseList(ListNode* head) {
         ListNode* temp=head;
         int len=0;
-        while (temp){
+        while(temp){
             temp=temp->next;
             len++;
         }
         ListNode*curr=head;
-        ListNode* prev=nullptr;
-        ListNode*forward=nullptr;
-        while (len--){
+        ListNode*prev=NULL;
+        ListNode*forward=NULL;
+        for (int i=0;i<len;i++){
             forward=curr->next;
             curr->next=prev;
             prev=curr;
